@@ -113,7 +113,7 @@
             </div>
           </sc-for>
         </div>
-        <button onClick="{{ exFromMetrics }}" style="height:46px;border-radius:999px;border:0;background:#2E2A24;color:#F6F5F1;font-size:11px;letter-spacing:0.03em;cursor:pointer">show places for me</button>
+        <button onClick="{{ exFromMetrics }}" style="height:46px;border-radius:999px;border:0;background:#2E2A24;color:#F6F5F1;font-size:11px;letter-spacing:0.03em;cursor:pointer">next: 2 quick questions</button>
       </sc-if>
       <sc-if value="{{ exQ }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;justify-content:space-between;font-size:10.6px;letter-spacing:0.04em;color:rgba(46,42,36,0.5)"><span>question</span><span>{{ qNum }}</span></div>
@@ -124,6 +124,33 @@
             <button onClick="{{ exAnswer }}" data-o="{{ o.k }}" style="min-height:44px;text-align:left;padding:0 16px;border-radius:999px;border:0;background:#ECE5D8;color:#2E2A24;font-size:11px;letter-spacing:0.04em;cursor:pointer" style-hover="background:#2E2A24;color:#F6F5F1">{{ o.label }}</button>
           </sc-for>
         </div>
+        <button onClick="{{ exBack }}" style="align-self:flex-start;border:0;background:transparent;color:#2E2A24;padding:0;font-size:10px;letter-spacing:0.03em;cursor:pointer;text-decoration:underline">back</button>
+      </sc-if>
+      <sc-if value="{{ exFin }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:space-between;font-size:10.6px;letter-spacing:0.04em;color:rgba(46,42,36,0.5)"><span>last question</span><span>{{ fNum }}</span></div>
+        <div style="height:2px;background:rgba(46,42,36,0.14)"><div style="height:2px;background:#2E2A24;width:{{ fBar }};transition:width 0.3s"></div></div>
+        <div style="font-family:'Rubik Mono One',ui-monospace,monospace;font-size:14px;line-height:1.4;letter-spacing:0.02em">what draws you?</div>
+        <div style="font-size:10.6px;color:rgba(46,42,36,0.55);margin-top:-6px">pick up to 3</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+          <button onClick="{{ finSurprise }}" style="min-height:32px;padding:5px 10px;border-radius:14px;border:0;font-size:9.8px;line-height:1.25;letter-spacing:0.02em;text-align:left;cursor:pointer;background:{{ surBg }};color:{{ surCol }}">surprise me</button>
+          <sc-for list="{{ finCats }}" as="fc" hint-placeholder-count="13">
+            <button onClick="{{ finCat }}" data-c="{{ fc.c }}" style="min-height:32px;padding:5px 10px;border-radius:14px;border:0;font-size:9.8px;line-height:1.25;letter-spacing:0.02em;text-align:left;cursor:pointer;background:{{ fc.bg }};color:{{ fc.col }};display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:{{ fc.dot }};flex:none"></span>{{ fc.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font-family:'Rubik Mono One',ui-monospace,monospace;font-size:14px;line-height:1.4;letter-spacing:0.02em;margin-top:6px">where would you like to go?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+          <button onClick="{{ finAny }}" style="min-height:32px;padding:5px 10px;border-radius:14px;border:0;font-size:9.8px;line-height:1.25;letter-spacing:0.02em;text-align:left;cursor:pointer;background:{{ anyBg }};color:{{ anyCol }}">anywhere</button>
+          <sc-for list="{{ finRegs }}" as="fr" hint-placeholder-count="6">
+            <button onClick="{{ finReg }}" data-r="{{ fr.r }}" style="min-height:32px;padding:5px 10px;border-radius:14px;border:0;font-size:9.8px;line-height:1.25;letter-spacing:0.02em;text-align:left;cursor:pointer;background:{{ fr.bg }};color:{{ fr.col }}">{{ fr.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font-family:'Rubik Mono One',ui-monospace,monospace;font-size:14px;line-height:1.4;letter-spacing:0.02em;margin-top:6px">how much do you like time in nature?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ finNats }}" as="fn" hint-placeholder-count="3">
+            <button onClick="{{ finNat }}" data-n="{{ fn.n }}" style="min-height:32px;padding:5px 10px;border-radius:14px;border:0;font-size:9.8px;line-height:1.25;letter-spacing:0.02em;text-align:left;cursor:pointer;background:{{ fn.bg }};color:{{ fn.col }}">{{ fn.label }}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{ exShow }}" style="height:46px;border-radius:999px;border:0;background:#2E2A24;color:#F6F5F1;font-size:11px;letter-spacing:0.03em;cursor:pointer;margin-top:6px">show places for me</button>
         <button onClick="{{ exBack }}" style="align-self:flex-start;border:0;background:transparent;color:#2E2A24;padding:0;font-size:10px;letter-spacing:0.03em;cursor:pointer;text-decoration:underline">back</button>
       </sc-if>
       <sc-if value="{{ exRes }}" hint-placeholder-val="{{ false }}">
@@ -558,18 +585,31 @@ const SORTS = [
 const QUIZ = [
   { q: "what do you most want to change?", o: [["sleep deeper", { 9: 3, 1: 1 }], ["quiet the stress", { 11: 3, 7: 2, 12: 1 }], ["reset my body", { 8: 3, 4: 1 }], ["add healthy years", { 6: 3, 2: 2 }]] },
   { q: "how is your energy lately?", o: [["depleted", { 9: 2, 1: 2, 12: 1 }], ["wired, can't switch off", { 11: 2, 7: 2 }], ["steady, want more", { 6: 1, 10: 2 }], ["restless", { 5: 2, 10: 1 }]] },
-  { q: "where do you feel best?", o: [["mountains", { 10: 3 }], ["forest & wild places", { 5: 3 }], ["by hot water", { 1: 3 }], ["somewhere expert-led", { 2: 2, 6: 2 }]] },
-  { q: "what kind of days?", o: [["a medical programme", { 2: 3, 6: 2, 8: 1 }], ["slow rituals", { 0: 3, 1: 1, 12: 2 }], ["active, outdoors", { 10: 2, 5: 2 }], ["good food, unhurried", { 4: 3 }]] },
-  { q: "how long would you stay?", o: [["a long weekend", { 1: 1, 11: 1 }], ["a week", { 7: 1, 0: 1 }], ["two weeks or more", { 8: 1, 6: 1 }], ["i want to live there", { 3: 4 }]] }
+  { q: "what kind of days?", o: [["a medical programme", { 2: 3, 6: 2, 8: 1 }], ["slow rituals", { 0: 3, 1: 1, 12: 2 }], ["active, outdoors", { 10: 2, 5: 2 }], ["good food, unhurried", { 4: 3 }]] }
 ];
+const STAY_Q = { q: "how long would you stay?", stay: true, o: [["a long weekend", { 1: 1, 11: 1 }], ["a week", { 7: 1, 0: 1 }], ["two weeks or more", { 8: 1, 6: 1 }], ["i want to live there", { 3: 4 }]] };
 const DEVICES = ["apple health", "oura ring", "whoop", "garmin"];
-const METRICS = [
-  { k: "sleep quality", v: "64 / 100", note: "you could use deeper rest", w: { 9: 3, 1: 1 } },
-  { k: "recovery", v: "38 ms", note: "your body needs time to restore", w: { 6: 2, 2: 1, 12: 1 } },
-  { k: "resting heart rate", v: "68 bpm", note: "a little elevated", w: { 11: 2, 7: 2 } },
-  { k: "stress", v: "high most days", note: "time to slow down", w: { 11: 1, 7: 1, 0: 1 } },
-  { k: "daily movement", v: "4,120 steps", note: "you’d enjoy more time outdoors", w: { 5: 2, 10: 1 } }
+// secondary tags per place (main tag = full points, each secondary = half)
+const SEC = {"KYE":[5],"LNG":[5],"MCE":[5],"KOR":[10],"DYN":[4,10],"YNG":[4],"QCM":[12],"FIJ":[5],"BGH":[7],"KAK":[8,7],"VAN":[2],"SVT":[7],"JIW":[5,8],"KNH":[5],"LAA":[5],"SMR":[8],"CYN":[1,12],"PUL":[4],"ZWR":[2],"SOD":[5],"COD":[5],"ATS":[9],"PHS":[0],"PLS":[5],"NAS":[5],"AHS":[6],"KUS":[2],"ARA":[5],"MLZ":[10],"RBL":[0,5],"ROM":[0],"EMU":[4],"JEN":[0],"RMA":[0],"FAB":[5],"WEL":[9],"ZIB":[5,10],"GLL":[0],"ARB":[0],"VAK":[5],"YSR":[0],"GRB":[2,10],"KPL":[5],"CHS":[5],"SSB":[6],"CWL":[1],"BRA":[5],"BOF":[5],"LAH":[5],"MOL":[5],"WHP":[5],"ERA":[5],"CLI":[5],"ZOE":[6],"SAJ":[1,8],"DOV":[1,5],"CAW":[1,5],"RUY":[5],"HEP":[5],"EHR":[4,5],"EWR":[4,9],"GLR":[4,5],"LAL":[2,6],"LSP":[2],"RCR":[0],"ULW":[0],"PAF":[1,2],"SVS":[4,5],"AHW":[10],"YAR":[5],"RAM":[4,10],"SAA":[0],"KRI":[0],"TIA":[1,5],"EUR":[1],"FOB":[0],"DAR":[0,8],"TKY":[0,8],"TAK":[0],"SWR":[6],"MIA":[11],"KLM":[2],"SAR":[2,4],"IBZ":[2],"CLP":[2],"OOO":[2],"PLM":[2],"NEY":[1],"SPC":[2],"THC":[11],"VNC":[5],"LRS":[5],"SWC":[6],"CPW":[6,8],"PUR":[4,5],"CAV":[1],"CRL":[0],"NVB":[6],"DAE":[9],"SAF":[9],"SOL":[7,9],"MAL":[1],"KPI":[0,4],"SGS":[0],"KHS":[0],"KIL":[1],"WAN":[4],"SHH":[0],"FRS":[0],"OOM":[1],"EVS":[0,10],"BUK":[7],"WLL":[4],"CRM":[1,10],"SAM":[0],"RCA":[1],"GAN":[10],"LAS":[1],"O00":[4,1],"VSP":[2,8],"PLD":[2],"MLN":[1],"SER":[5],"YAN":[0,11],"LND":[7],"BHT":[10],"SEL":[0,12],"KYT":[0,7],"ZIP":[5],"GIR":[0,5],"GMC":[7,5],"ZII":[5],"AML":[4,12],"RRP":[5,7],"AMA":[2,6],"VVE":[5],"ETL":[6],"GHW":[5],"PAL":[6],"VWE":[6],"BAR":[5],"CRA":[2,6],"SRN":[5,4],"GRS":[4,9],"FYN":[4],"SCE":[0,1],"ANH":[4,10],"SWS":[4,5],"KYO":[5],"HOK":[4,5],"KCH":[4,5],"WTI":[1,5],"SWK":[0],"SEW":[0]};
+// device readings: 30-day averages -> bands -> category points (sample data until real connections are live)
+const BANDS = {
+  sleep: (v) => v < 70 ? [{ 9: 3, 1: 1, 11: 1 }, "you could use deeper rest"] : v < 85 ? [{ 9: 1, 1: 1 }, "a little lighter than ideal"] : [{}, "sleeping well"],
+  recovery: (v) => v < 50 ? [{ 6: 2, 2: 2, 12: 1 }, "your body needs time to restore"] : v < 75 ? [{ 6: 1, 12: 1 }, "room to recover more"] : [{ 10: 1 }, "recovering well"],
+  rhr: (v) => v > 70 ? [{ 7: 2, 11: 2, 5: 1 }, "a little elevated"] : v >= 60 ? [{ 7: 1 }, "in a normal range"] : [{ 10: 1 }, "nice and low"],
+  stress: (v) => v === "high" ? [{ 11: 2, 7: 2, 0: 1 }, "time to slow down"] : v === "some" ? [{ 7: 1, 0: 1 }, "some busy days"] : [{}, "calm most days"],
+  steps: (v) => v < 5000 ? [{ 5: 2, 10: 1 }, "you\u2019d enjoy more time outdoors"] : v < 10000 ? [{ 5: 1 }, "moving fairly often"] : [{ 10: 2 }, "very active"]
+};
+const SAMPLE = { sleep: 64, recovery: 48, rhr: 68, stress: "high", steps: 4120 };
+const METRIC_DEF = [
+  ["sleep", "sleep score", (v) => v + " / 100"], ["recovery", "recovery", (v) => v + " / 100"],
+  ["rhr", "resting heart rate", (v) => v + " bpm"], ["stress", "stress", (v) => v + " most days"],
+  ["steps", "daily movement", (v) => v.toLocaleString("en-US") + " steps"]
 ];
+const readMetrics = (d) => METRIC_DEF.filter((m) => d[m[0]] !== undefined && d[m[0]] !== null).map((m) => { const b = BANDS[m[0]](d[m[0]]); return { k: m[1], v: m[2](d[m[0]]), note: b[1], w: b[0] }; });
+const METRICS = readMetrics(SAMPLE);
+const PICK_REGIONS = [["asia", ["S ASIA", "SE ASIA", "E ASIA"]], ["europe", ["EUROPE"]], ["middle east", ["MID EAST"]], ["africa", ["AFRICA"]], ["americas", ["AMERICAS"]], ["oceania", ["OCEANIA"]]];
+const NATURE = [["love it", { 5: 3, 10: 1 }], ["some", { 5: 1 }], ["i prefer comfort indoors", {}]];
+const CAT_KEYWORDS = [/ayurved|ritual|ancient|tradition|herb/i, /bath|onsen|thermal|hammam|spring|hydro/i, /medic|clinic|mayr|method/i, /resid|estate|living|community/i, /culinar|gastronom|dining|farm|food|cuisine/i, /forest|nature|wild|rainforest|desert|botanic/i, /longev|biohack|cryo|revital|biomarker/i, /yoga|meditat|zen|mindful/i, /detox|fast|cleans|panchakarma/i, /sleep|\brest\b/i, /alpine|altitude|mountain|himalay|trek/i, /sound|singing bowl|vibration/i, /energy|reiki|spiritual|chakra|blessing/i];
 const addW = (acc, w) => { Object.keys(w).forEach((k) => { acc[k] = (acc[k] || 0) + w[k]; }); return acc; };
 
 class Component extends DCLogic {
@@ -582,7 +622,7 @@ class Component extends DCLogic {
     this.cur = {}; this.rot = 0; this.mx = null; this.my = null; this._patch = {};
     this.geo = this.buildGeo(); this.grot = -20;
     this.state = { mode: "region", hover: -1, pin: -1, q: "", catOn: -1, catHov: -1, shot: 0, w: 900, h: 600,
-      ex: "intro", qi: 0, ans: [], device: "", weights: null };
+      ex: "intro", qi: 0, ans: [], device: "", weights: null, flow: "quiz", stayLive: false, base: null, fCats: [], fRegs: [], fNat: -1, regs: null, picks: [], natOff: false };
   }
   buildGeo() {
     const cnt = {}, P = this.data.map((d) => { const g = GEO[d.country] || [0, 0], k = cnt[d.country] = (cnt[d.country] || 0) + 1, r = 2.5 * Math.sqrt(k - 1), a = k * 2.4; return [g[1] + r * Math.sin(a), g[0] + r * Math.cos(a)]; });
@@ -615,8 +655,20 @@ class Component extends DCLogic {
     return (this._patch[mode] = { pos: pos, labs: labs });
   }
   ranked() {
-    const w = this.state.weights, h = (i) => ((i * 2654435761) % 1000) / 1000;
-    return this.data.map((d, i) => ({ i: i, s: (w[d.ci] || 0) + h(i) * 0.9 })).sort((a, b) => b.s - a.s);
+    const st = this.state, w = st.weights, picks = st.picks || [], regs = st.regs;
+    const top = Object.keys(w).sort((a, b) => w[b] - w[a])[0];
+    const kw = top !== undefined ? CAT_KEYWORDS[+top] : null;
+    let list = this.data.filter((d) => !st.stayLive || d.ci === 3).map((d) => {
+      let s = (w[d.ci] || 0) + (SEC[d.code] || []).reduce((a, c) => a + (w[c] || 0) * 0.5, 0);
+      if (st.natOff && d.ci === 5) s -= 2;
+      return { i: d.i, s: s, inReg: !regs || regs.indexOf(d.region) >= 0, pick: picks.indexOf(d.ci) >= 0 ? 1 : 0, sig: kw && kw.test(d.spec) ? 1 : 0, country: d.country };
+    });
+    list.sort((a, b) => (b.inReg - a.inReg) || (b.s - a.s) || (b.pick - a.pick) || (b.sig - a.sig) || (a.i - b.i));
+    const top6 = [], seen = {}, rest = [];
+    list.forEach((r) => { if (top6.length < 6 && r.inReg && (seen[r.country] || 0) < 2) { top6.push(r); seen[r.country] = (seen[r.country] || 0) + 1; } else rest.push(r); });
+    for (let k = 0; top6.length < 6 && k < rest.length; ) { const r = rest[k]; if ((seen[r.country] || 0) < 2 || rest.length - k <= 6 - top6.length) { top6.push(r); seen[r.country] = (seen[r.country] || 0) + 1; rest.splice(k, 1); } else k++; }
+    const others = this.data.filter((d) => st.stayLive && d.ci !== 3).map((d) => ({ i: d.i, s: -99, inReg: false }));
+    return top6.concat(rest, others);
   }
   layout() {
     const st = this.state;
@@ -698,18 +750,35 @@ class Component extends DCLogic {
   catClick = (e) => { const c = +e.currentTarget.dataset.c; this.setState((s) => ({ catOn: s.catOn === c ? -1 : c })); };
   shotNext = () => this.setState((s) => ({ shot: (s.shot + 1) % 4 }));
   shotPrev = () => this.setState((s) => ({ shot: (s.shot + 3) % 4 }));
-  exQuiz = () => this.setState({ ex: "quiz", qi: 0, ans: [] });
+  qList() { return this.state.flow === "device" ? [STAY_Q] : QUIZ.concat([STAY_Q]); }
+  exQuiz = () => this.setState({ ex: "quiz", flow: "quiz", qi: 0, ans: [], base: null, fCats: [], fRegs: [], fNat: -1 });
   exDevice = () => this.setState({ ex: "device" });
   exPick = (e) => { const d = e.currentTarget.dataset.d; this.setState({ ex: "sync", device: d }); clearTimeout(this._sync); this._sync = setTimeout(() => this.setState({ ex: "metrics" }), 1700); };
   toStage = () => { if (this.stage && window.innerWidth <= 760) setTimeout(() => this.stage && this.stage.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
-  exFromMetrics = () => { this.toStage(); this.setState({ ex: "results", pin: -1, weights: METRICS.reduce((a, m) => addW(a, m.w), {}) }); };
+  exFromMetrics = () => this.setState({ ex: "quiz", flow: "device", qi: 0, ans: [], base: METRICS.reduce((a, m) => addW(a, m.w), {}), fCats: [], fRegs: [], fNat: -1 });
   exAnswer = (e) => {
-    const o = +e.currentTarget.dataset.o, ans = this.state.ans.concat([o]);
-    if (ans.length < QUIZ.length) return this.setState({ ans: ans, qi: ans.length });
-    this.toStage(); this.setState({ ans: ans, ex: "results", pin: -1, weights: ans.reduce((a, oi, qi) => addW(a, QUIZ[qi].o[oi][1]), {}) });
+    const o = +e.currentTarget.dataset.o, ans = this.state.ans.concat([o]), Q = this.qList();
+    if (ans.length < Q.length) return this.setState({ ans: ans, qi: ans.length });
+    this.setState({ ans: ans, qi: Q.length, ex: "final" });
   };
-  exBack = () => this.setState((s) => s.ex === "quiz" && s.qi > 0 ? { qi: s.qi - 1, ans: s.ans.slice(0, -1) } : { ex: "intro" });
-  exReset = () => this.setState({ ex: "intro", qi: 0, ans: [], weights: null, device: "", pin: -1 });
+  finCat = (e) => { const c = +e.currentTarget.dataset.c; this.setState((s) => { const on = s.fCats.indexOf(c) >= 0; if (!on && s.fCats.length >= 3) return null; return { fCats: on ? s.fCats.filter((x) => x !== c) : s.fCats.concat([c]) }; }); };
+  finSurprise = () => this.setState({ fCats: [] });
+  finReg = (e) => { const r = +e.currentTarget.dataset.r; this.setState((s) => ({ fRegs: s.fRegs.indexOf(r) >= 0 ? s.fRegs.filter((x) => x !== r) : s.fRegs.concat([r]) })); };
+  finAny = () => this.setState({ fRegs: [] });
+  finNat = (e) => { const n = +e.currentTarget.dataset.n; this.setState((s) => ({ fNat: s.fNat === n ? -1 : n })); };
+  exShow = () => {
+    const st = this.state, Q = this.qList();
+    let w = st.base ? Object.assign({}, st.base) : {};
+    st.ans.forEach((oi, qi) => { w = addW(w, Q[qi].o[oi][1]); });
+    st.fCats.forEach((c) => { w[c] = (w[c] || 0) + 3; });
+    if (st.fNat >= 0) w = addW(w, NATURE[st.fNat][1]);
+    const stayIdx = Q.length - 1, live = st.ans[stayIdx] === 3;
+    const regs = st.fRegs.length ? [].concat.apply([], st.fRegs.map((r) => PICK_REGIONS[r][1])) : null;
+    this.toStage();
+    this.setState({ ex: "results", pin: -1, weights: w, stayLive: live, regs: regs, picks: st.fCats.slice(), natOff: st.fNat === 2 });
+  };
+  exBack = () => this.setState((s) => s.ex === "final" ? { ex: "quiz", qi: s.ans.length - 1, ans: s.ans.slice(0, -1) } : s.ex === "quiz" && s.qi > 0 ? { qi: s.qi - 1, ans: s.ans.slice(0, -1) } : s.ex === "quiz" && s.flow === "device" ? { ex: "metrics" } : { ex: "intro" });
+  exReset = () => this.setState({ ex: "intro", qi: 0, ans: [], weights: null, device: "", pin: -1, flow: "quiz", base: null, fCats: [], fRegs: [], fNat: -1, regs: null, picks: [], natOff: false, stayLive: false });
   componentDidUpdate() { this._dirty = true; }
   renderVals() {
     const st = this.state, L = this.layout(), D = this.dims();
@@ -732,8 +801,8 @@ class Component extends DCLogic {
       op: st.catOn < 0 || st.catOn === ci ? 1 : 0.38, rule: st.catOn === ci ? "#E3DACA" : "transparent" })).filter((x) => x.n);
     const fi = st.pin >= 0 ? st.pin : st.hover >= 0 ? st.hover : (L.rk ? L.rk[0].i : -1);
     const f = fi >= 0 ? this.data[fi] : null;
-    const matches = L.rk ? L.rk.slice(0, 6).map((r, k) => { const t = this.data[r.i]; return { i: r.i, rank: k + 1, name: t.name, where: t.country, color: CAT_COLOR[t.ci], pct: Math.round(97 - k * 4 - (L.rk[0].s - r.s) * 3) + "%" }; }) : [];
-    const qq = QUIZ[Math.min(st.qi, QUIZ.length - 1)];
+    const matches = L.rk ? L.rk.slice(0, 6).map((r, k) => { const t = this.data[r.i]; return { i: r.i, rank: k + 1, name: t.name, where: t.country + (st.regs && !r.inReg ? " \u00b7 just outside your region" : ""), color: CAT_COLOR[t.ci], pct: Math.max(60, Math.round(97 - k * 3 - (L.rk[0].s - r.s) * 2)) + "%" }; }) : [];
+    const QL = this.qList(), qq = QL[Math.min(st.qi, QL.length - 1)], qTot = QL.length + 1;
     const tab = (m) => ({ m: m, bg: st.mode === m && !(st.weights && m !== "match") || (m === "match" && st.weights) ? "#1A1A18" : "transparent", col: (st.mode === m && !st.weights) || (m === "match" && st.weights) ? "#F6F5F1" : "#1A1A18" });
     const tabs = [{ ...tab("category"), label: "what it helps with" }, { ...tab("region"), label: "where it is" }];
     if (st.weights) tabs.push({ ...tab("match"), label: "your matches" });
@@ -756,8 +825,15 @@ class Component extends DCLogic {
       fShot: (st.shot + 1) + " / 4", shotNext: this.shotNext, shotPrev: this.shotPrev,
       exIntro: st.ex === "intro", exDev: st.ex === "device", exSyncing: st.ex === "sync", exMet: st.ex === "metrics", exQ: st.ex === "quiz", exRes: st.ex === "results",
       devices: DEVICES.map((d) => ({ d: d })), device: st.device, metrics: METRICS,
-      qText: qq.q, qNum: (st.qi + 1) + " / " + QUIZ.length, qOpts: qq.o.map((o, k) => ({ k: k, label: o[0] })), qBar: (st.qi / QUIZ.length * 100) + "%",
-      resFrom: st.device ? "based on your " + st.device + " data" : "based on your answers", matches: matches,
+      qText: qq.q, qNum: (st.qi + 1) + " / " + qTot, qOpts: qq.o.map((o, k) => ({ k: k, label: o[0] })), qBar: (st.qi / qTot * 100) + "%",
+      exFin: st.ex === "final", fNum: qTot + " / " + qTot, fBar: ((qTot - 1) / qTot * 100) + "%",
+      finCats: CATS.map((c, ci) => { const on = st.fCats.indexOf(ci) >= 0; return { c: ci, label: c.toLowerCase(), bg: on ? "#2E2A24" : "#ECE5D8", col: on ? "#F6F5F1" : "#2E2A24", dot: CAT_COLOR[ci] }; }),
+      surBg: st.fCats.length ? "#ECE5D8" : "#2E2A24", surCol: st.fCats.length ? "#2E2A24" : "#F6F5F1",
+      finRegs: PICK_REGIONS.map((r, k) => { const on = st.fRegs.indexOf(k) >= 0; return { r: k, label: r[0], bg: on ? "#2E2A24" : "#ECE5D8", col: on ? "#F6F5F1" : "#2E2A24" }; }),
+      anyBg: st.fRegs.length ? "#ECE5D8" : "#2E2A24", anyCol: st.fRegs.length ? "#2E2A24" : "#F6F5F1",
+      finNats: NATURE.map((n, k) => ({ n: k, label: n[0], bg: st.fNat === k ? "#2E2A24" : "#ECE5D8", col: st.fNat === k ? "#F6F5F1" : "#2E2A24" })),
+      finCat: this.finCat, finSurprise: this.finSurprise, finReg: this.finReg, finAny: this.finAny, finNat: this.finNat, exShow: this.exShow,
+      resFrom: st.device ? "based on your " + st.device + " data and answers" : "based on your answers", matches: matches,
       exQuiz: this.exQuiz, exDevice: this.exDevice, exPick: this.exPick, exFromMetrics: this.exFromMetrics, exAnswer: this.exAnswer, exBack: this.exBack, exReset: this.exReset
     };
   }
