@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List your property · Directory of Wellness</title>
+<meta name="description" content="Put your retreat, spa, clinic or wellness residence on the Directory of Wellness globe.">
+<link rel="icon" type="image/svg+xml" href="dow-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EEE4;--card:#FBF8F2;--ink:#2E2A24;--mute:rgba(46,42,36,.66);--line:#E3DACA;--chip:#ECE5D8;--lime:#C6F25A;--err:#B3261E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.6 'IBM Plex Mono',ui-monospace,monospace;overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;height:46px;display:block}
+.brand b{font:11px/1.3 'Rubik Mono One',monospace;display:block}
+.brand span{font-size:11px;color:var(--mute)}
+.back{font-size:13px;text-decoration:none;background:var(--chip);padding:9px 16px;border-radius:999px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:28px 0 36px}
+h1{font:clamp(30px,5vw,48px)/1.08 'Rubik Mono One',monospace;margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-style:normal;background:var(--lime);padding:0 8px;border-radius:6px}
+.lead{font-size:16px;max-width:520px;margin:0;color:var(--mute)}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;font-size:14px}
+.steps li{display:flex;gap:12px;align-items:baseline}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.blobs{width:100%;max-width:380px;justify-self:center}
+.notice{display:none;background:var(--lime);border-radius:18px;padding:16px 20px;margin:0 0 24px;font-size:14px}
+.notice.on{display:block}
+form{background:var(--card);border-radius:28px;padding:clamp(20px,4vw,40px);display:grid;gap:34px;margin-bottom:48px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+legend{font:15px/1.3 'Rubik Mono One',monospace;margin-bottom:16px;padding:0;grid-column:1/-1}
+legend small{display:block;font:13px/1.5 'IBM Plex Mono',monospace;color:var(--mute);margin-top:6px;letter-spacing:0}
+.full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:13px;font-weight:500}
+label .opt{font-weight:400;color:var(--mute)}
+input,textarea,select{font:16px/1.4 'IBM Plex Mono',monospace;color:var(--ink);background:#fff;border:1px solid #CFC5B3;border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.hint{font-size:12px;color:var(--mute);font-weight:400}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats label{display:inline-flex;grid-template-columns:none;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:8px 14px 8px 10px;font-weight:400;cursor:pointer;min-height:40px}
+.cats input{position:absolute;opacity:0;width:1px;height:1px}
+.cats i{width:14px;height:14px;border-radius:50%;flex:none}
+#kinds label{padding:8px 18px;font-size:14px}
+.cats label:has(input:checked){background:var(--ink);color:var(--bg)}
+.cats label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:13px}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+button{font:14px 'IBM Plex Mono',monospace;border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:16px 30px;cursor:pointer;min-height:52px}
+button[disabled]{opacity:.55;cursor:wait}
+.status{font-size:14px}
+.status.err{color:var(--err)}
+.done{display:none;background:var(--card);border-radius:28px;padding:clamp(24px,5vw,48px);margin-bottom:48px;text-align:center}
+.done h2{font:clamp(22px,4vw,32px)/1.2 'Rubik Mono One',monospace;margin:14px 0}
+.done p{max-width:520px;margin:0 auto 18px;color:var(--mute)}
+.hp{position:absolute;left:-9999px}
+footer{font-size:12px;color:var(--mute);padding:0 0 36px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:8px}.blobs{max-width:200px;order:-1;justify-self:start}fieldset{grid-template-columns:minmax(0,1fr)}.brand span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><img src="dow-mark.svg" alt=""><div><b>directory of wellness</b><span>retreats that fit how you feel</span></div></a>
+    <a class="back" href="/">← back to the globe</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>put your property on the <em>map</em>.</h1>
+      <p class="lead">For hotels, retreats, clinics and wellness real estate. Directory of Wellness matches travellers to places by how they feel, through five quick questions or their own sleep and activity data. Tell us about your place or project and we will build your profile.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Fill in this form (about 5 minutes).</span></li>
+        <li><b>2</b><span>We build your profile and put it live on the globe, with a direct link to your booking page.</span></li>
+      </ol>
+    </div>
+    <svg class="blobs" viewBox="0 0 100 100" aria-hidden="true" id="art"></svg>
+  </section>
+
+  <div class="notice" id="existing" role="status"></div>
+
+  <form id="f" novalidate>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="listing_code" id="listing_code">
+
+    <fieldset>
+      <legend>your property<small>As you would like it to appear in the directory.</small></legend>
+      <div class="full">
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px">You are listing a</div>
+        <div class="cats" id="kinds" role="radiogroup" aria-label="Type of listing">
+          <label><input type="radio" name="listing_type" value="Hotel" required>hotel</label>
+          <label><input type="radio" name="listing_type" value="Retreat">retreat</label>
+          <label><input type="radio" name="listing_type" value="Clinic">clinic</label>
+          <label><input type="radio" name="listing_type" value="Wellness real estate">wellness real estate</label>
+        </div>
+      </div>
+      <label class="full">Property name<input name="property_name" id="property_name" required autocomplete="organization"></label>
+      <label>Country<input name="country" id="country" required autocomplete="country-name"></label>
+      <label>Town or region<input name="location" id="location" required></label>
+      <label>Website<input name="website" id="website" type="url" required placeholder="https://"></label>
+      <label>Booking page <span class="opt">(optional)</span><input name="booking_link" type="url" placeholder="https://"></label>
+      <div class="full">
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px">What you offer <span class="opt hint">(choose all that fit)</span></div>
+        <div class="cats" id="cats"></div>
+      </div>
+      <label class="full">Known for<span class="hint">Your signature programme, treatment or tradition, in a line.</span><input name="known_for" id="known_for" required maxlength="140"></label>
+      <label>Ideal length of stay<select name="ideal_stay" id="ideal_stay"><option value="">Choose…</option><option>A long weekend</option><option>About a week</option><option>Two weeks or more</option><option>Residential / long term</option><option>On request</option></select></label>
+      <label>Typical price per night <span class="opt">(optional)</span><input name="price_range" placeholder="e.g. US$ 400–700"></label>
+      <label class="full">About your property<span class="hint">2–4 sentences guests should read first.</span><textarea name="description" required maxlength="900"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>photos<small>Share 4–8 high-resolution photos you own the rights to: your setting, rooms, treatments and food.</small></legend>
+      <label class="full">Link to a photo folder<span class="hint">Google Drive, Dropbox, WeTransfer or a press kit page. Make sure anyone with the link can view it.</span><input name="photos_link" type="url" required placeholder="https://"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>your details<small>So we can send you the link to your live profile.</small></legend>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Role<input name="role" placeholder="e.g. Director of Sales" autocomplete="organization-title"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone or WhatsApp <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="check full"><input type="checkbox" name="consent" value="yes" required><span>I can share these photos and details, and I agree that Directory of Wellness may publish them in my profile.</span></label>
+    </fieldset>
+
+    <div class="bar">
+      <button type="submit" id="go">send my listing</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true" id="art2"></svg>
+    <h2>thank you, we have it.</h2>
+    <p>We are building your profile now. It goes live on the globe within a few working days, and we will email you the link.</p>
+    <a class="back" href="/">back to the globe</a>
+  </section>
+
+  <footer>Directory of Wellness · your details are used only to create and manage your listing.</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+const WEB3FORMS_KEY = window.DOW_FORM_KEY || "";
+const NOTIFY_SUBJECT = "New property listing · Directory of Wellness";
+
+{
+const CATS = [["ancient healing","#FF7BAC"],["bath houses & onsen","#2F6FD8"],["medical spas","#AACC96"],["wellness real estate","#876029"],["culinary retreats","#EF6F3C"],["nature centric","#1E9A3A"],["longevity & biohacking","#6B3CF5"],["yoga & meditation","#D3B6D3"],["detox & fasting","#AFAB23"],["sleep retreats","#6D1F42"],["mountain & altitude","#1E9A3A"],["sound healing","#F2361E"],["energy healing","#C6F25A"]];
+const PLACES=[["GLR","Gwinganna Lifestyle Retreat","Australia","Tallebudgera Valley, Queensland","gwinganna.com","Detox & Fasting","Holistic retreats: movement, nutrition, spa therapies, rest and nature immersion","on request"],["GRS","Gaia Retreat & Spa","Australia","Brooklet, New South Wales","gaiaretreat.com.au","Yoga & Meditation","Holistic spa, movement, meditation, nutrition and restorative retreat programs","on request"],["PHS","Peninsula Hot Springs","Australia","Fingal, Victoria","peninsulahotsprings.com","Bath Houses & Onsen","Geothermal bathing, hot springs, spa treatments and bathing rituals","on request"],["EWR","Elysia Wellness Retreat","Australia","Hunter Valley, New South Wales","elysiaretreat.com.au","Detox & Fasting","Health and wellness programs, fitness, spa, nutrition and restoration","on request"],["EHR","Eden Health Retreat","Australia","Currumbin Valley, Queensland","edenhealthretreat.com.au","Detox & Fasting","Structured wellness reset: fitness, nutrition, mindfulness and nature","on request"],["SAF","Saffire Freycinet","Australia","Coles Bay, Tasmania","saffire-freycinet.com.au","Nature Centric","Spa and restorative experiences on a wild Tasmanian coast","on request"],["SOL","Silky Oaks Lodge","Australia","Daintree, Queensland","silkyoakslodge.com.au","Nature Centric","Rainforest immersion, spa treatments, yoga and nature-based restoration","on request"],["ATS","Alba Thermal Springs & Spa","Australia","Fingal, Victoria","albathermalsprings.com.au","Bath Houses & Onsen","Thermal bathing, spa and relaxation","on request"],["DAE","Daintree Ecolodge","Australia","Daintree, Queensland","daintree-ecolodge.com.au","Nature Centric","Rainforest spa and nature-based wellness","on request"],["LAH","Lake House","Australia","Daylesford, Victoria","lakehouse.com.au","Culinary Retreats","Regenerative farm, orchard, olive grove, vineyard, beehives and produce-led dining","on request"],["WHP","Watervale Hotel / Penobscot Farm","Australia","Watervale, South Australia","","Culinary Retreats","Organic and biodynamic farm, farm tours and produce-led degustation","on request"],["BRA","Brae","Australia","Birregurra, Victoria","braerestaurant.com","Culinary Retreats","Organic farm integrated with a destination restaurant","on request"],["MOL","The Moorings Lakehouse","Australia","Coomba Bay, New South Wales","","Culinary Retreats","Farm and lake retreat with local produce and slow rural days","on request"],["BOF","Burnside Organic Farm","Australia","Margaret River, Western Australia","","Culinary Retreats","Working organic farm stay and rural food experience","on request"],["LNG","Longitude 131°","Australia","Yulara, Northern Territory","longitude131.com.au","Ancient Healing","Ngangkaṟi bush-medicine connection and native Australian botanicals","on request"],["KYE","Kuku Yalanji Experiences","Australia","Daintree, Queensland","","Ancient Healing","Kuku Yalanji cultural knowledge and rainforest botanicals","on request"],["MCE","Mutitjulu Cultural Experiences","Australia","Uluru, Northern Territory","","Ancient Healing","Anangu cultural knowledge, Country, storytelling and connection to landscape","on request"],["VAN","Six Senses Vana","India","Dehradun, Uttarakhand","sixsenses.com","Ancient Healing","Sowa Rigpa (Tibetan Medicine) & Hor Gyi Metsa","on request"],["ZIB","Six Senses Zighy Bay","Oman","Musandam Peninsula","sixsenses.com","Bath Houses & Onsen","Arabian Hammams & Paraglider Arrival","on request"],["ROM","Six Senses Rome","Italy","Rome","sixsenses.com","Bath Houses & Onsen","Ancient Roman Baths Ritual","on request"],["IBZ","Six Senses Ibiza","Spain","Ibiza","sixsenses.com","Longevity & Biohacking","RoseBar Longevity Clinic","on request"],["SAM","Six Senses Samui","Thailand","Koh Samui","sixsenses.com","Nature Centric","Samui Island Ritual","on request"],["FOB","Six Senses Fort Barwara","India","Rajasthan","sixsenses.com","Energy Healing","Self & Moon Connection Ritual","on request"],["COD","Six Senses Con Dao","Vietnam","Con Dao","sixsenses.com","Ancient Healing","Vietnamese Journey & Hot Bamboo","on request"],["BHT","Six Senses Bhutan","Bhutan","Thimphu / Paro / Punakha","sixsenses.com","Sound Healing","Himalayan Singing Bowl Circuit","on request"],["DOV","Six Senses Douro Valley","Portugal","Lamego","sixsenses.com","Culinary Retreats","Vinotherapy & Grape Skin Facials","on request"],["LAA","Six Senses Laamu","Maldives","Laamu Atoll","sixsenses.com","Ancient Healing","Maldivian Cowry Shell Massage","on request"],["KNH","Six Senses Kanuhura","Maldives","Lhaviyani Atoll","sixsenses.com","Ancient Healing","Marma Massage & Local Herb Poultice","on request"],["FIJ","Six Senses Fiji","Fiji","Malolo Island","sixsenses.com","Ancient Healing","Fijian Bobo Massage","on request"],["KRI","Six Senses Krabey Island","Cambodia","Sihanoukville","sixsenses.com","Energy Healing","Khmer Sacred Lotus Ritual","on request"],["QCM","Six Senses Qing Cheng Mountain","China","Chengdu, Sichuan","sixsenses.com","Ancient Healing","Taoist Tai Chi & Herb-Infused Bamboo","on request"],["ULW","Six Senses Uluwatu","Indonesia","Uluwatu, Bali","sixsenses.com","Detox & Fasting","Balinese Boreh Wrap & Cleansing Ritual","on request"],["SHH","Six Senses Shaharut","Israel","Negev Desert","sixsenses.com","Nature Centric","Desert Oasis Ritual & Camel Milk Therapies","on request"],["KYT","Six Senses Kyoto","Japan","Kyoto","sixsenses.com","Sound Healing","Zen Sound & Ah-Un Ritual","on request"],["SGS","Six Senses La Sagesse","Grenada","St. David's","sixsenses.com","Nature Centric","Caribbean Spice Nutmeg Scrub","on request"],["SOD","Six Senses Southern Dunes","Saudi Arabia","Red Sea","sixsenses.com","Ancient Healing","Frankincense & Desert Gold Ritual","on request"],["CRM","Six Senses Crans-Montana","Switzerland","Valais","sixsenses.com","Nature Centric","Alpine Body Polish & Cold Plunge Circuit","on request"],["KPL","Six Senses Kaplankaya","Türkiye","Bodrum","sixsenses.com","Bath Houses & Onsen","Aegean Salt Scrub & Turkish Hammam","on request"],["NVB","Six Senses Ninh Van Bay","Vietnam","Nha Trang","sixsenses.com","Medical Spas","Green Caviar Oxygen Facial","on request"],["YAN","Six Senses Yao Noi","Thailand","Phang Nga Bay","sixsenses.com","Sleep Retreats","Thai Herbal Compress & Sound Sleep","on request"],["ZIP","Six Senses Zil Pasyon","Seychelles","Félicité Island","sixsenses.com","Sound Healing","Rock-Top Ocean Sound Healing","on request"],["PLM","Six Senses The Palm","UAE","Dubai","sixsenses.com","Longevity & Biohacking","Biohacking Longevity Center","on request"],["LND","Six Senses London","United Kingdom","London","sixsenses.com","Sleep Retreats","Urban Noise Detox & Sensory Re-Boot","on request"],["MLN","Six Senses Milan","Italy","Milan","sixsenses.com","Sleep Retreats","Sky Pool Wellness Ritual","on request"],["SWC","SHA Wellness Clinic","Spain","Alicante","shawellness.com","Medical Spas","The SHA Method & Cognitive Enhancement","on request"],["CLP","Clinique La Prairie","Switzerland","Montreux","cliniquelaprairie.com","Longevity & Biohacking","Revitalisation Premium Program","on request"],["LAL","Lanserhof Lans","Austria","Innsbruck","lanserhof.com","Detox & Fasting","The LANS Med Concept (Modern Mayr Cure)","on request"],["PAF","Palazzo Fiuggi","Italy","Fiuggi (near Rome)","palazzofiuggi.com","Detox & Fasting","Fiuggi Water Cure & Food Line Program","on request"],["CPW","Chenot Palace Weggis","Switzerland","Lake Lucerne","chenot.com","Medical Spas","Chenot Method Energetic Massage","on request"],["VSP","Villa Stéphanie","Germany","Baden-Baden","oetkercollection.com","Sleep Retreats","Digital Detox & Medical Plasters","on request"],["LRS","Lefay Resort & Spa","Italy","Lake Garda","lefayresorts.com","Medical Spas","Scents of the Lake (Il Profumo del Garda)","on request"],["EUR","Euphoria Retreat","Greece","Mystras","euphoriaretreat.com","Energy Healing","Five Elements Balancing & Byzantine Hammam","on request"],["FRS","Forestis","Italy","Dolomites","forestis.it","Nature Centric","Celtic Tree Rituals","on request"],["RBL","The Retreat at Blue Lagoon","Iceland","Grindavík","bluelagoon.com","Bath Houses & Onsen","The Blue Lagoon Ritual & In-Water Massage","on request"],["PLD","Preidlhof Luxury DolceVita Resort","Italy","Naturns, South Tyrol","preidlhof.it","Sleep Retreats","Integrated Trauma & Sleep Health","on request"],["GRB","Grand Resort Bad Ragaz","Switzerland","Bad Ragaz","resortragaz.ch","Bath Houses & Onsen","Tamina Thermal Water Journey","on request"],["HEP","Heckfield Place","United Kingdom","Hampshire","heckfieldplace.com","Culinary Retreats","Wildsmith Skin Radical Botany","on request"],["ARB","Arctic Bath","Sweden","Harads","arcticbath.se","Bath Houses & Onsen","Arctic Cold Plunge & Sauna Ritual","on request"],["SVT","Svatma","India","Thanjavur, Tamil Nadu","","Ancient Healing","Ayurveda and yoga in a heritage Thanjavur mansion","on request"],["THC","tulåh Clinical Wellness","India","Calicut, Kerala","tulah.in","Medical Spas","Sonorium Sound Dome & Patented Vichy Beds","on request"],["BGH","Amanbagh","India","Alwar, Rajasthan","aman.com","Ancient Healing","Ayurvedic Immune Boost & Fort Meditation","on request"],["KHS","Aman-i-Khas","India","Ranthambore, Rajasthan","aman.com","Nature Centric","Abhyanga Four-Hand Massage & Wilderness Dining","on request"],["ANH","Ananda in the Himalayas","India","Rishikesh, Uttarakhand","anandaspa.com","Yoga & Meditation","Dhyana Meditation & Himalayan Cuisine","on request"],["KAK","Kalari Kovilakom","India","Palakkad, Kerala","kalarikovilakom.com","Ancient Healing","The Palace of Ayurveda","on request"],["SWS","SwaSwara","India","Gokarna, Karnataka","swaswara.com","Yoga & Meditation","Art Therapy & Farm-to-Table Catch","on request"],["GLL","Amangalla","Sri Lanka","Galle Fort","aman.com","Bath Houses & Onsen","The Baths Ritual & Heritage Curries","on request"],["WLL","Amanwella","Sri Lanka","Tangalle","aman.com","Nature Centric","Coconut Oil Body Polish & Coastal Seafood","on request"],["SWK","Santani Wellness Kandy","Sri Lanka","Kandy","santani.lk","Yoga & Meditation","Biodynamic Ayurveda & Intelligent Dining","on request"],["SEW","Sen Wellness Sanctuary","Sri Lanka","Rekawa","","Yoga & Meditation","Kundalini Yoga & Herbal Decoctions","on request"],["CAW","Cape Weligama","Sri Lanka","Weligama","capeweligama.com","Culinary Retreats","Ceylon Tea Spice Baths & Coastal Curries","on request"],["EMU","Amanemu","Japan","Ise-Shima National Park","aman.com","Bath Houses & Onsen","Thermal Springs & Matsusaka Wagyu Dining","on request"],["TKY","Aman Tokyo","Japan","Otemachi, Tokyo","aman.com","Energy Healing","Misogi Purification Ritual & Edomae Sushi","on request"],["KYO","Aman Kyoto","Japan","Arashiyama, Kyoto","aman.com","Yoga & Meditation","Zen Monk Meditation & Hidden Forest Dining","on request"],["HOK","Hoshinoya Kyoto","Japan","Arashiyama, Kyoto","hoshinoya.com","Yoga & Meditation","Zen Temple Meditation & Shojin Ryori","on request"],["SAJ","Satoyama Jujo","Japan","Minami-Uonuma, Niigata","satoyama-jujo.com","Culinary Retreats","Detox Hydrotherapy & Mountain Gastronomy","on request"],["AHW","Aro Ha Wellness Retreat","New Zealand","Glenorchy","aroha.com","Detox & Fasting","Sub-Alpine Paleo-Detox & Vinyasa","on request"],["SAR","Split Apple Retreat","New Zealand","Abel Tasman","splitapple.com","Longevity & Biohacking","Longevity Culinary Science & Acupuncture","on request"],["KPI","Kokomo Private Island","Fiji","Yaukuve Levu Island","kokomoislandfiji.com","Nature Centric","Fijian Bobo Massage & No-Miles Ocean Dining","on request"],["CLI","Como Laucala Island","Fiji","Laucala Island","laucala.com","Culinary Retreats","Volcanic Soil Scrub & South Pacific Gastronomy","on request"],["ZWR","Zulal Wellness Resort","Qatar","Al Ruwais","zulal.com","Ancient Healing","Traditional Arabic & Islamic Medicine (TAIM)","on request"],["OOO","One&Only One Za'abeel","UAE","Dubai","oneandonlyresorts.com","Longevity & Biohacking","SIRO Biohacking Center & Elite Performance Fuel","on request"],["RCA","The Ritz-Carlton Al Wadi","UAE","Ras Al Khaimah","ritzcarlton.com","Nature Centric","Hydrotherapy Oasis & Bedouin Foraging","on request"],["JEN","Amanjena","Morocco","Marrakech","aman.com","Bath Houses & Onsen","Moorish Hammam Argan Ritual & Mediterranean Fine Dining","on request"],["RUY","Amanruya","Türkiye","Bodrum","aman.com","Culinary Retreats","Aegean Olive Oil Skin Renewal & Anatolian Meze","on request"],["GIR","Amangiri","United States","Canyon Point, Utah","aman.com","Sound Healing","Navajo-Inspired Earth Rituals & Desert Sound Therapy","on request"],["NEY","Aman New York","United States","Manhattan, New York","aman.com","Longevity & Biohacking","Private Banya & Cryotherapy Houses","on request"],["GAN","Amangani","United States","Jackson Hole, Wyoming","aman.com","Nature Centric","High-Altitude Himalayan Salt Therapy & Alpine Foraging","on request"],["ERA","Amanera","Dominican Republic","Playa Grande","aman.com","Culinary Retreats","Larimar Stone Massage & Organic Taino Gastronomy","on request"],["YAR","Amanyara","Turks & Caicos","Providenciales","aman.com","Detox & Fasting","Marine Flora Body Detox & Clean Ocean Fuel","on request"],["ZOE","Amanzoe","Greece","Peloponnese","aman.com","Culinary Retreats","Olive Seed Exfoliation & Pure Mediterranean Diet","on request"],["VNC","Aman Venice","Italy","Venice","aman.com","Medical Spas","Venetian Lagoon Botanical Facials & Grand Canal Dining","on request"],["MLZ","Aman Le Mélézin","France","Courchevel","aman.com","Bath Houses & Onsen","Alpine Thermal Ski-Recovery & Savoyard Wellness","on request"],["SVS","Aman Sveti Stefan","Montenegro","Budva","aman.com","Detox & Fasting","Adriatic Sea-Salt Rejuvenation & Balkan Farm Dining","on request"],["PUR","Amanpuri","Thailand","Phuket","aman.com","Medical Spas","The Flagship Medical Spa House & Raw Thai Gastronomy","on request"],["KOR","Amankora","Bhutan","5 Valleys","aman.com","Ancient Healing","Himalayan Herb Poultice & Yak Butter Soaking","on request"],["SAA","Amansara","Cambodia","Siem Reap","aman.com","Energy Healing","Khmer Spiritual Water Blessing & Market-to-Table Dining","on request"],["TAK","Amantaka","Laos","Luang Prabang","aman.com","Energy Healing","Laotian Baci Ceremony & Traditional Herbal Broths","on request"],["O00","Amanoi","Vietnam","Nui Chua","aman.com","Nature Centric","Lakeside Wellness Pool Pavilions & Lotus Root Gastronomy","on request"],["PUL","Amanpulo","Philippines","Pamalican Island","aman.com","Ancient Healing","Filipino Hilot Massage & Beachfront Organic Barbecue","on request"],["DAR","Amandari","Indonesia","Ubud, Bali","aman.com","Energy Healing","Melukat Spiritual Water Purification & Balinese Spice Dining","on request"],["JIW","Amanjiwo","Indonesia","Central Java","aman.com","Ancient Healing","Progo River Ruwatan Purification & Javanese Royal Feasts","on request"],["KIL","Amankila","Indonesia","Manggis, Bali","aman.com","Nature Centric","Coconut Scrub Hydrotherapy & East Balinese Foraging","on request"],["WAN","Amanwana","Indonesia","Moyo Island","aman.com","Nature Centric","Jungle Tent Reflexology & Open-Sea Dining","on request"],["YNG","Amanyangyun","China","Shanghai","aman.com","Ancient Healing","Ming Dynasty Heritage Rituals & Jiangnan Cuisine","on request"],["DYN","Amandayan","China","Lijiang, Yunnan","aman.com","Ancient Healing","Nakhi Herbal Compress & Yunnan Mushroom Gastronomy","on request"],["FYN","Amanfayun","China","Hangzhou","aman.com","Yoga & Meditation","Tea-Tree Clay Mask & Buddhist Temple Cuisine","on request"],["SWR","Santé Wellness Retreat","South Africa","Paarl, Western Cape","santewellness.co.za","Energy Healing","Quantum Energy Healing & Biohacking","on request"],["RMA","Royal Mansour","Morocco","Marrakech","royalmansour.com","Bath Houses & Onsen","The Grand Citadel Hammam Ritual","on request"],["BUK","Bushmans Kloof","South Africa","Cederberg Mountains","bushmanskloof.co.za","Nature Centric","Wild Rooibos Herb & Rock-Art Meditation","on request"],["SMR","Shanti Maurice Resort","Mauritius","Chemin Grenier","shantimaurice.com","Ancient Healing","Classical Ayurvedic Panchakarma","on request"],["ARA","Adrère Amellal","Egypt","Siwa Oasis","","Bath Houses & Onsen","Siwa Salt Pool Floating & Sand Bath Thermalism","on request"],["SER","Segera Retreat","Kenya","Laikipia Plateau","segera.com","Sleep Retreats","Safari Bio-Diversity Sleepout & Botanical Oils","on request"],["SCE","Schloss Elmau","Germany","Bavarian Alps","schloss-elmau.de","Yoga & Meditation","Jivamukti Yoga & Oriental Hammam Ritual","on request"],["WEL","The Well","Norway","Oslo","thewell.no","Bath Houses & Onsen","Sauna Aufguss & Roman Tepidariums","on request"],["YSR","Yasuragi","Sweden","Stockholm","yasuragi.se","Bath Houses & Onsen","Japanese Hot Spring (Onsen) Ritual","on request"],["KUS","Kurhotel Skodsborg","Denmark","Copenhagen","skodsborg.dk","Bath Houses & Onsen","The Skodsborg Hydrotherapy Circuit","on request"],["FAB","Farris Bad","Norway","Larvik","farrisbad.no","Bath Houses & Onsen","Pure Mineral Spring Hydro-Massages","on request"],["VAK","Varbergs Kusthotell","Sweden","Varberg","varbergskusthotell.se","Bath Houses & Onsen","Authentic Thalassotherapy & Seaweed Baths","on request"],["AHS","Alsik Hotel & Spa","Denmark","Sønderborg","alsik.dk","Bath Houses & Onsen","The Nordic Cold & Heat Awakening","on request"],["SPC","Sensei Porcupine Creek","United States","Rancho Mirage, California","sensei.com","Longevity & Biohacking","The Sensei Way (Data-Driven Biomarker Tracking)","on request"],["RAM","The Ranch Malibu","United States","Malibu, California","theranchmalibu.com","Detox & Fasting","The 8-Hour Mountain Trek & Plant-Based Detox","on request"],["CRL","Canyon Ranch Lenox","United States","Lenox, Massachusetts","canyonranch.com","Medical Spas","Allopathic-Ayurvedic Medical Fusion","on request"],["MIA","Mii Amo","United States","Sedona, Arizona","miiamo.com","Energy Healing","Vibrational Red-Rock Clay & Vortex Healing","on request"],["CHS","Castle Hot Springs","United States","Morristown, Arizona","castlehotsprings.com","Bath Houses & Onsen","Lithium-Rich Thermal Hydrotherapy","on request"],["CAV","Cal-a-Vie Health Spa","United States","Vista (San Diego), California","cal-a-vie.com","Medical Spas","Vinotherapy & European Hydro-Circuits","on request"],["SSB","Shou Sugi Ban House","United States","Water Mill, New York","shousugibanhouse.com","Bath Houses & Onsen","Watsu Hydro-Massage & Nordic Contrast Baths","on request"],["LAS","Lake Austin Spa Resort","United States","Austin, Texas","lakeaustin.com","Nature Centric","Riparian Hydrology & Myofascial Release","on request"],["CYN","Chablé Yucatán","Mexico","Chocholá, Yucatán","chablehotels.com","Ancient Healing","Sacred Cenote Temazcal Ceremony","on request"],["RCR","The Retreat Costa Rica","Costa Rica","Atenas","theretreatcostarica.com","Detox & Fasting","An Ayurvedic Heating Detox & Volcano Clay Wrap","on request"],["OOM","One&Only Mandarina","Mexico","Riviera Nayarit","oneandonlyresorts.com","Nature Centric","Tata Harper Astro-Botanical Facial & Mud Therapy","on request"],["NAS","Nayara Springs","Costa Rica","Arenal Volcano","nayarasprings.com","Bath Houses & Onsen","Thermal Rainforest Soaking & Raw Cacao Scrub","on request"],["KLM","Kurotel Longevity Medical Center","Brazil","Gramado","kurotel.com.br","Longevity & Biohacking","The Kurotel Method (Preventative Longevity)","on request"],["LSP","Lapinha Spa","Brazil","Lapa, Paraná","lapinha.com.br","Detox & Fasting","The Mayr-Kur & Biodynamic Detox","on request"],["CWL","Cavas Wine Lodge","Argentina","Mendoza","cavaswinelodge.com","Culinary Retreats","Grape-Seed Vinotherapy Crusos","on request"],["WTI","Willka T’ika","Peru","Sacred Valley","willkatika.com","Yoga & Meditation","Seven Chakra Essential Gardens & Solar Baths","on request"],["TIA","Tierra Atacama","Chile","Atacama Desert","tierrahotels.com","Energy Healing","Desert Volcanic Mud & Reiki Loops","on request"],["SEL","Sachaji Eco-Lodge","Ecuador","Imbabura","","Sound Healing","Andean Shamanic Cleansings & Sound Therapy","on request"],["KCH","Kichic","Peru","Máncora","kichic.com","Yoga & Meditation","Coastal Vinyasa & Plant-Based Seafood","on request"],["EVS","Explora Valle Sagrado","Peru","Sacred Valley","explora.com","Nature Centric","Inca Trail Altitude Recovery & Coca Leaf Therapy","on request"],["PLS","Puyuhuapi Lodge & Spa","Chile","Chilean Patagonia","puyuhuapilodge.com","Bath Houses & Onsen","Thalassotherapy & Glacial Melt Contrast","on request"],["MAL","Mashpi Lodge","Ecuador","Chocó Rainforest","mashpilodge.com","Nature Centric","Cloud Forest Hydro-Acoustics & Botanical Foraging","on request"],["AML","Amaya Life","India","Kasauli","","Wellness Real Estate","Farm-to-fork food and healing architecture","residence"],["AMA","AMAALA","Saudi Arabia","Red Sea Coast","visitamaala.com","Wellness Real Estate","Red Sea project centred on preventive medicine and longevity","residence"],["BAR","Babcock Ranch","United States","Florida","babcockranch.com","Wellness Real Estate","America’s first fully solar-powered town","residence"],["CRA","Canyon Ranch Austin","United States","Texas","canyonranch.com","Wellness Real Estate","Residential extension of the Canyon Ranch health resort","residence"],["ETL","Eywa Tree of Life","UAE","Dubai","","Wellness Real Estate","Regenerative “living building” on the Dubai Water Canal, built for longevity","residence"],["GMC","Gelephu Mindfulness City","Bhutan","Gelephu","gmc.bt","Wellness Real Estate","City designed around Gross National Happiness","residence"],["GHW","Ghaf Woods","UAE","Dubai","","Wellness Real Estate","Dubai’s first “forest-living” community, with more trees than residents","residence"],["RRP","Residences at Rancho La Puerta","Mexico","Baja California","rancholapuerta.com","Wellness Real Estate","Residential community beside Rancho La Puerta","residence"],["SRN","Serenbe","United States","Georgia","serenbe.com","Wellness Real Estate","Wellness community built on biophilic design principles","residence"],["PAL","Six Senses Residences The Palm","UAE","Dubai","sixsenses.com","Wellness Real Estate","Residences with access to a 60,000 sq ft wellness facility","residence"],["VVE","Val de Vie Estate","South Africa","Western Cape","valdevie.co.za","Wellness Real Estate","Luxury wellness estate centred on outdoor equine culture","residence"],["VWE","Vincitor Wellness Estate","UAE","Dubai","","Wellness Real Estate","Residences with certified science-backed wellness infrastructure","residence"],["ZII","Zibi","Canada","Ottawa–Gatineau","zibi.ca","Wellness Real Estate","Waterfront development built on the One Planet Living framework","residence"]];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+$("cats").innerHTML = CATS.map((c, k) => `<label><input type="checkbox" name="categories" value="${esc(c[0])}"><i style="background:${c[1]}"></i>${esc(c[0])}</label>`).join("");
+
+// decorative spiral, same idea as the logo
+const art = (el, n) => { const ga = Math.PI * (3 - Math.sqrt(5)); let h = ""; for (let i = 1; i <= n; i++) { const t = i / n, r = 46 * Math.sqrt(t) * 0.93, a = i * ga, s = 46 * Math.sqrt(Math.PI / n) * 0.43 * (1.12 - 0.3 * t); h += `<circle cx="${(50 + r * Math.cos(a)).toFixed(2)}" cy="${(50 + r * Math.sin(a)).toFixed(2)}" r="${s.toFixed(2)}" fill="${CATS[i % 13][1]}"/>`; } el.innerHTML = h; };
+art($("art"), 89); art($("art2"), 55);
+
+// existing listing: ?p=CODE pre-fills the form
+const code = new URLSearchParams(location.search).get("p");
+const hit = code && PLACES.find((p) => p[0] === code.toUpperCase());
+if (hit) {
+  $("listing_code").value = hit[0];
+  $("property_name").value = hit[1]; $("country").value = hit[2]; $("location").value = hit[3];
+  { const t = /real estate/i.test(hit[5]) ? "Wellness real estate" : /medical|longevity/i.test(hit[5]) ? "Clinic" : null; if (t) { const r = document.querySelector(`input[name=listing_type][value="${t}"]`); if (r) r.checked = true; } }
+  if (hit[4]) $("website").value = "https://www." + hit[4];
+  $("known_for").value = hit[6];
+  const box = [...document.querySelectorAll('input[name=categories]')].find((b) => b.value === hit[5].toLowerCase()); if (box) box.checked = true;
+  $("existing").innerHTML = `<b>${esc(hit[1])} is already on the globe.</b> We have filled in what we have. Correct anything that is wrong, add your photos, and send.`;
+  $("existing").classList.add("on");
+  document.querySelector("h1").innerHTML = "confirm your <em>listing</em>.";
+}
+
+const f = $("f"), go = $("go"), st = $("status");
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  st.className = "status"; st.textContent = "";
+  const cats = [...f.querySelectorAll("input[name=categories]:checked")].map((b) => b.value);
+  if (!f.querySelector("input[name=listing_type]:checked")) { st.className = "status err"; st.textContent = "Please choose what you are listing: hotel, retreat, clinic or wellness real estate."; $("kinds").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if (!f.checkValidity() || !cats.length) {
+    const bad = f.querySelector(":invalid");
+    st.className = "status err";
+    st.textContent = !cats.length && (!bad) ? "Please choose at least one thing you offer." : "Please fill in the highlighted fields.";
+    if (bad) { bad.reportValidity(); bad.focus(); }
+    return;
+  }
+  if (!WEB3FORMS_KEY || WEB3FORMS_KEY.indexOf("PASTE") === 0) { st.className = "status err"; st.textContent = "This form is not connected yet. Please email us instead."; return; }
+  const data = Object.fromEntries(new FormData(f).entries());
+  data.categories = cats.join(", ");
+  data.access_key = WEB3FORMS_KEY;
+  data.subject = NOTIFY_SUBJECT + " · " + (data.listing_type || "") + (data.listing_code ? " (update " + data.listing_code + ")" : " (new)");
+  data.from_name = "Directory of Wellness";
+  data.replyto = data.email;
+  go.disabled = true; st.textContent = "sending…";
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error(j.message || "Something went wrong");
+    f.style.display = "none"; $("existing").classList.remove("on"); $("done").style.display = "block";
+    $("done").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    st.className = "status err"; st.textContent = "That did not send (" + err.message + "). Please try again in a moment.";
+  } finally { go.disabled = false; if (st.textContent === "sending…") st.textContent = ""; }
+});
+}
+</script>
+</body>
+</html>
